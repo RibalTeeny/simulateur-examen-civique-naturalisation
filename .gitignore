@@ -1,0 +1,27 @@
+# ---- Python / environment ----
+.venv/
+env/
+venv/
+__pycache__/
+*.pyc
+
+# ---- Internal / generated reports (not for publishing) ----
+_flagged_report.json
+
+# ---- Source material kept local only (not needed for the published site) ----
+# The official source document and the original/empty bank.
+/Questions_CSP_avec_reponses.docx
+/testbank.json
+/extract_questions.py
+
+# Generator script (builds docs/testbank_opus_answers1.json) - kept private.
+/fill_testbank.py
+
+# Stale root duplicate of the answers file.
+# The canonical, published copy lives in docs/testbank_opus_answers1.json
+/testbank_opus_answers1.json
+
+# ---- OS junk ----
+Thumbs.db
+.DS_Store
+desktop.ini
