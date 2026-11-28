@@ -31,7 +31,7 @@
             <!-- START SCREEN -->
             <section id="start-screen" class="card screen">
                 <h2>Prêt à réviser&nbsp;?</h2>
-                <p class="muted">Choisis un thème, le nombre de questions et lance le quiz. Après chaque réponse, l'explication officielle s'affiche.</p>
+                <p class="muted">Choisis un thème, le nombre de questions et lance le quiz. Après chaque réponse, l'explication s'affiche. Tu peux passer une question et y revenir à tout moment avec « Aller à ».</p>
 
                 <label class="field">
                     <span>Thème</span>
@@ -60,7 +60,25 @@
             <section id="quiz-screen" class="card screen hidden">
                 <div class="q-meta">
                     <span id="q-theme" class="chip"></span>
-                    <span id="q-index" class="muted small"></span>
+                    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigator" title="Aller à une question (touche G)">
+                        <span id="q-index"></span>
+                        <span class="nav-toggle-hint">Aller à</span>
+                        <span class="caret" aria-hidden="true">▾</span>
+                    </button>
+                </div>
+
+                <div id="navigator" class="navigator hidden">
+                    <div class="nav-head">
+                        <span id="nav-summary" class="muted small"></span>
+                        <button id="nav-next-unanswered" class="btn btn-ghost btn-sm" type="button">Prochaine non répondue</button>
+                    </div>
+                    <div id="nav-grid" class="nav-grid" role="list"></div>
+                    <div class="nav-legend muted small">
+                        <span><i class="dot dot-current"></i>En cours</span>
+                        <span><i class="dot dot-ok"></i>Juste</span>
+                        <span><i class="dot dot-ko"></i>Fausse</span>
+                        <span><i class="dot"></i>Non répondue</span>
+                    </div>
                 </div>
                 <h2 id="q-text" class="q-text"></h2>
                 <div id="options" class="options"></div>
@@ -75,7 +93,7 @@
 
                 <div class="quiz-actions">
                     <button id="prev-btn" class="btn btn-ghost hidden">← Précédente</button>
-                    <button id="next-btn" class="btn btn-primary hidden">Question suivante →</button>
+                    <button id="next-btn" class="btn btn-primary">Question suivante →</button>
                     <button id="quit-btn" class="btn btn-ghost">Arrêter</button>
                 </div>
             </section>
